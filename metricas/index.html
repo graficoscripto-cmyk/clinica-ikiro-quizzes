@@ -84,7 +84,7 @@
       .then(function () { carregando = false; $('#atualizar').disabled = false; desenhar(); });
   }
   function carregarTextos() {
-    return Promise.all(QUIZZES.map(function (q) {
+    return Promise.all(QUIZZES.filter(function (q) { return q.id !== 'site'; }).map(function (q) {
       return fetch('../' + q.id + '/config.js').then(function (r) { return r.text(); }).then(function (t) {
         var w = {}; new Function('window', t)(w); textos[q.id] = {};
         w.QUIZ.blocos.forEach(function (b) { b.qs.forEach(function (x) { textos[q.id][x.id] = x.t; }); });
