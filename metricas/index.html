@@ -106,7 +106,7 @@
     h += '<section class=\"painel-m\"><h2>Regiões mais escolhidas</h2><p class=\"nota\">Cada visitante conta uma vez por região, por sessão. Mostra onde criar mais conteúdo e seções.</p>' + regs.map(function (x) { return linha(esc(x[0]), x[1], m); }).join('') + '</section>';
     h += '<section class=\"painel-m\"><h2>Queixas e ênfase</h2><p class=\"nota\">O que mais incomoda, segundo quem marcou a ênfase.</p>' + qs.map(function (x) { return linha(esc(x[0]), x[1], mq); }).join('') + '</section>';
     h += '<section class=\"painel-m\"><h2>Pedidos pelo WhatsApp</h2><div class=\"taxas\"><div class=\"taxa\"><span>Cliques em falar no WhatsApp com a seleção</span><b>' + fmt(get('site', 'cta_corpo')) + '</b></div></div><p class=\"nota\" style=\"margin-top:10px\">O texto livre que a pessoa escreve vai direto na conversa do WhatsApp e não é guardado aqui.</p></section>';
-    #conteudo.innerHTML = h;
+    $('#conteudo').innerHTML = h;
     requestAnimationFrame(function () { requestAnimationFrame(function () { [].forEach.call(document.querySelectorAll('.trilho i'), function (e) { e.style.transform = 'scaleX(' + e.getAttribute('data-w') + ')'; }); }); });
   }
   function desenhar() {
