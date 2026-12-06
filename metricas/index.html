@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Métricas dos quizzes | Clínica IKIRO Esportiva</title>
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/quiz.css?v=2">
+<style>
+.mx{width:min(760px,100%);margin-inline:auto;padding:0 var(--pad) 48px}
+.mx header{display:flex;align-items:center;gap:12px;padding:16px 0 6px}
+.mx header img{width:44px;height:44px;flex:none}
+.mx h1{font-size:clamp(26px,7vw,36px);margin:0}
+.mx .leg{margin:4px 0 18px;color:#b9ad8d;font-size:14px}
+.abas{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.abas::-webkit-scrollbar{display:none}
+.aba{flex:none;min-height:44px;padding:0 16px;border:1px solid rgba(240,205,106,.45);border-radius:999px;background:none;color:var(--creme);font-weight:700;font-size:15px;cursor:pointer;transition:background .3s,transform .3s var(--ease)}
+.aba[aria-pressed=true]{background:linear-gradient(135deg,#f6df8e,#d4a62a);color:#1a1405;border-color:transparent}
+.aba:active{transform:scale(.97)}
+.painel-m{margin:0 0 16px;padding:18px;border:1px solid rgba(240,205,106,.35);border-radius:22px;background:rgba(255,255,255,.04)}
+.painel-m h2{font-size:22px;margin:0 0 4px}
+.painel-m .nota{margin:0 0 14px;font-size:13.5px;color:#b9ad8d}
+.lin{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:end;margin-bottom:12px}
+.lin .rot{font-size:14.5px;line-height:1.35;color:#e9ddbf}
+.lin .num{font-weight:800;color:var(--luz);font-variant-numeric:tabular-nums;text-align:right}
+.lin .num small{display:block;font-weight:600;font-size:12px;color:#b9ad8d}
+.trilho{grid-column:1/-1;height:8px;border-radius:8px;background:rgba(240,205,106,.14);overflow:hidden}
+.trilho i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#f6df8e,var(--ouro));transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease)}
+.trilho.leve i{background:var(--leve)}.trilho.mod i{background:var(--mod)}.trilho.alto i{background:var(--alto)}
+.taxas{display:grid;gap:10px}
+.taxa{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(240,205,106,.18)}
+.taxa:last-child{border-bottom:0}
+.taxa b{color:var(--luz)}
+.cmp{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13.5px}.cmp th:first-child,.cmp td:first-child{width:26%}
+.cmp th,.cmp td{padding:10px 4px;text-align:right;border-bottom:1px solid rgba(240,205,106,.18)}
+.cmp th:first-child,.cmp td:first-child{text-align:left;padding-left:0}
+.cmp th{font-size:10.5px;letter-spacing:0;text-transform:uppercase;color:#b9ad8d;font-weight:800}
+.cmp td:first-child{font-weight:700;color:#e9ddbf}
+.acoes{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.acoes .btn{min-height:48px;padding:0 22px;font-size:15px}
+.status{font-size:13.5px;color:#b9ad8d}
+.rodape{margin-top:22px;font-size:13px;line-height:1.5;color:#8f866c}
+.vazio-m{padding:14px;border-radius:14px;background:rgba(255,255,255,.05);font-size:14.5px;color:#d9cdae}
+</style>
+</head>
+<body>
+<main class="mx">
+  <header><img src="../assets/logo.svg" alt="IKIRO" width="44" height="44"><div><p class="tag" style="margin:0">Clínica IKIRO Esportiva</p><h1>Métricas dos quizzes</h1></div></header>
+  <p class="leg">Quantas pessoas chegaram, onde saíram e quantas pediram avaliação pelo WhatsApp. Só números, sem nome nem telefone.</p>
+  <nav class="abas" id="abas" aria-label="Escolher quiz"></nav>
+  <div id="conteudo"><p class="vazio-m">Carregando as métricas...</p></div>
+  <div class="acoes"><button type="button" class="btn" id="atualizar">Atualizar números</button><span class="status" id="status" role="status"></span></div>
+  <p class="rodape">Cada visitante é contado uma vez por etapa, por navegador e sessão. Testes internos não entram.</p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var QUIZZES = [
+    { id: 'lombar-subito', nome: 'Dor lombar repentina', curto: 'Lombar' },
+    { id: 'dor-noite', nome: 'Dor que tira o sono', curto: 'Sono' },
+    { id: 'ciatica', nome: 'Ciática', curto: 'Ciática' },
+    { id: 'reducao-medidas', nome: 'Redução de medidas', curto: 'Medidas' }
+  ];
+  var API = 'https://n8n.187.53.124.11.sslip.io/webhook/ikiro-quiz-metricas';
+  var dados = {}, textos = {}, atual = 'todos', carregando = false;
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var fmt = function (n) { return Number(n).toLocaleString('pt-BR'); };
+  var pct = function (a, b) { return b ? Math.round(a / b * 100) + '%' : '0%'; };
+
+  function carregarTudo() {
+    if (carregando) return Promise.resolve();
+    carregando = true; $('#atualizar').disabled = true; $('#status').textContent = 'Atualizando...';
+    return fetch(API, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); }).then(function (j) {
+      QUIZZES.forEach(function (q) { dados[q.id] = {}; });
+      Object.keys(j.c || {}).forEach(function (k) { var p = k.split('|'); if (dados[p[0]]) dados[p[0]][p[1]] = +j.c[k] || 0; });
+      var h = new Date(); $('#status').textContent = 'Atualizado às ' + h.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    }).catch(function () { $('#status').textContent = 'Não consegui carregar agora. Tente de novo em instantes.'; })
+      .then(function () { carregando = false; $('#atualizar').disabled = false; desenhar(); });
+  }
+  function carregarTextos() {
+    return Promise.all(QUIZZES.map(function (q) {
+      return fetch('../' + q.id + '/config.js').then(function (r) { return r.text(); }).then(function (t) {
+        var w = {}; new Function('window', t)(w); textos[q.id] = {};
+        w.QUIZ.blocos.forEach(function (b) { b.qs.forEach(function (x) { textos[q.id][x.id] = x.t; }); });
+      }).catch(function () { textos[q.id] = {}; });
+    }));
+  }
+  function soma(k) { return QUIZZES.reduce(function (s, q) { return s + ((dados[q.id] || {})[k] || 0); }, 0); }
+  function get(id, k) { return id === 'todos' ? soma(k) : ((dados[id] || {})[k] || 0); }
+
+  function linha(rot, n, base, cls) {
+    return '<div class="lin"><span class="rot">' + rot + '</span><span class="num">' + fmt(n) + '<small>' + pct(n, base) + '</small></span><div class="trilho ' + (cls || '') + '"><i data-w="' + (base ? Math.min(1, n / base) : 0) + '"></i></div></div>';
+  }
+  function desenhar() {
+    var id = atual, vis = get(id, 'v_intro'), ini = get(id, 'start'), fim = get(id, 'v_resultado'), cta = get(id, 'cta'), gift = get(id, 'gift');
+    var h = '';
+    if (!vis && !ini) h += '<p class="vazio-m">Ainda sem visitas' + (id === 'todos' ? ' nos quizzes' : ' neste quiz') + '. Os números aparecem aqui assim que as primeiras pessoas abrirem o teste.</p>';
+    h += '<section class="painel-m"><h2>Resumo</h2><p class="nota">Quanto da base de visitantes avançou em cada etapa.</p>' +
+      linha('Abriram o quiz', vis, vis) + linha('Clicaram em começar', ini, vis) + linha('Chegaram à tela do nome', get(id, 'v_nome'), vis) + linha('Viram o resultado', fim, vis) + linha('Abriram o guia gratuito', gift, vis) + linha('Clicaram para falar no WhatsApp', cta, vis) + '</section>';
+    h += '<section class="painel-m"><h2>Taxas</h2><div class="taxas">' +
+      '<div class="taxa"><span>Começaram entre quem abriu</span><b>' + pct(ini, vis) + '</b></div>' +
+      '<div class="taxa"><span>Terminaram entre quem começou</span><b>' + pct(fim, ini) + '</b></div>' +
+      '<div class="taxa"><span>Pediram WhatsApp entre quem viu o resultado</span><b>' + pct(cta, fim) + '</b></div>' +
+      '<div class="taxa"><span>Abriram o guia entre quem viu o resultado</span><b>' + pct(gift, fim) + '</b></div></div></section>';
+    var tg = get(id, 'res_leve') + get(id, 'res_moderado') + get(id, 'res_alto');
+    h += '<section class="painel-m"><h2>Resultados por grau</h2><p class="nota">Como as pessoas ficaram classificadas.</p>' +
+      linha('Grau leve', get(id, 'res_leve'), tg, 'leve') + linha('Grau moderado', get(id, 'res_moderado'), tg, 'mod') + linha('Grau alto', get(id, 'res_alto'), tg, 'alto') + '</section>';
+    if (id === 'todos') {
+      h += '<section class="painel-m"><h2>Comparar quizzes</h2><table class="cmp"><thead><tr><th>Quiz</th><th>Abriram</th><th>Iniciaram</th><th>Resultado</th><th>Zap</th></tr></thead><tbody>' +
+        QUIZZES.map(function (q) { return '<tr><td>' + esc(q.curto) + '</td><td>' + fmt(get(q.id, 'v_intro')) + '</td><td>' + fmt(get(q.id, 'start')) + '</td><td>' + fmt(get(q.id, 'v_resultado')) + '</td><td>' + fmt(get(q.id, 'cta')) + '</td></tr>'; }).join('') + '</tbody></table></section>';
+    } else {
+      h += '<section class="painel-m"><h2>Onde as pessoas saem</h2><p class="nota">Quantas chegaram em cada pergunta. Uma queda grande de uma para a outra mostra a pergunta que afasta.</p>';
+      for (var i = 1; i <= 14; i++) { var t = (textos[id] || {})['q' + i] || ''; h += linha('<b>' + i + '.</b> ' + esc(t), get(id, 'v_q' + i), ini || vis); }
+      h += '</section>';
+    }
+    $('#conteudo').innerHTML = h;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { [].forEach.call(document.querySelectorAll('.trilho i'), function (e) { e.style.transform = 'scaleX(' + e.getAttribute('data-w') + ')'; }); }); });
+  }
+  function abas() {
+    var itens = [{ id: 'todos', curto: 'Todos' }].concat(QUIZZES);
+    $('#abas').innerHTML = itens.map(function (q) { return '<button type="button" class="aba" data-id="' + q.id + '" aria-pressed="' + (q.id === atual) + '">' + esc(q.curto) + '</button>'; }).join('');
+    [].forEach.call(document.querySelectorAll('.aba'), function (b) { b.onclick = function () { atual = b.getAttribute('data-id'); [].forEach.call(document.querySelectorAll('.aba'), function (x) { x.setAttribute('aria-pressed', x === b); }); desenhar(); }; });
+  }
+  $('#atualizar').onclick = carregarTudo;
+  abas();
+  carregarTextos().then(carregarTudo);
+})();
+</script>
+</body>
+</html>
