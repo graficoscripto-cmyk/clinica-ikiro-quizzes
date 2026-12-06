@@ -125,7 +125,7 @@
     if (sc.sem >= 1) h += '<div class="cartao bloco"><h3>Sobre o que você já tentou</h3><p>' + C.experiencia + '</p></div>';
     h += '<div class="cartao bloco"><h3>Primeiros cuidados</h3><ul>' + g.passos.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul></div>';
     h += '<div class="cartao presente bloco"><p class="tag">Presente gratuito liberado</p><h3>' + esc(C.presente.titulo) + '</h3><p>' + C.presente.texto + '</p><a class="btn vazio" id="gf" href="guia/" target="_blank" rel="noopener">Abrir o meu guia</a></div>';
-    h += '<p class="aviso"><b>Aviso:</b> este teste é uma autoavaliação educativa e não constitui diagnóstico. Ele não substitui a avaliação de um profissional de saúde. Se houver perda de força, dormência na região íntima, febre, perda de controle da bexiga ou do intestino, ou dor após uma queda forte, procure um pronto atendimento.</p>';
+    h += '<p class="aviso"><b>Aviso:</b> este teste é uma autoavaliação educativa e não constitui diagnóstico. Ele não substitui a avaliação de um profissional de saúde. ' + (C.avisoExtra || 'Se houver perda de força, dormência na região íntima, febre, perda de controle da bexiga ou do intestino, ou dor após uma queda forte, procure um pronto atendimento.') + '</p>';
     h += '<div class="fim-acoes"><a class="btn" id="wa" href="' + wa(sc) + '" target="_blank" rel="noopener">Quero uma avaliação individual</a></div>';
     h += '<p class="local">Clínica IKIRO Esportiva · Av. São Miguel, 7920, Vila Norma, São Paulo</p>';
     el.innerHTML = h;
