@@ -62,7 +62,7 @@
 
   function intro(el) {
     el.innerHTML = '<figure class="foto"><img src="../assets/hero.webp?v=2" alt="Fachada da Clínica IKIRO Esportiva" width="900" height="600" fetchpriority="high"></figure>' +
-      '<p class="selo">' + C.selo + '</p><h1>' + C.h1 + '</h1><p class="sub">' + C.sub + '</p>' +
+      '<p class="selo">' + C.selo + '</p><h1' + (C.h1.length > 110 ? ' class="longo"' : '') + '>' + C.h1 + '</h1><p class="sub">' + C.sub + '</p>' +
       '<button type="button" class="btn" id="ini">' + C.botao + '</button><p class="tempo">' + C.tempo + '</p>';
     $('#ini', el).onclick = function () { if (!iniciou) { iniciou = true; tempoIni = Date.now(); tr('quiz_start'); } ir(1); };
   }
@@ -122,6 +122,7 @@
     h += '<div class="cartao bloco"><p>' + g.texto + '</p>';
     if (sc.sinais.length) h += '<h3>O que você marcou</h3><ul>' + sc.sinais.map(function (s) { return '<li>' + esc(s.t) + '</li>'; }).join('') + '</ul>';
     h += '</div>';
+    if (C.combo) h += '<div class="cartao bloco"><h3>' + esc(C.combo.titulo) + '</h3><ul>' + C.combo.itens.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul><p class="combo-extra">' + esc(C.combo.extra) + '</p></div>';
     if (sc.sem >= 1) h += '<div class="cartao bloco"><h3>Sobre o que você já tentou</h3><p>' + C.experiencia + '</p></div>';
     h += '<div class="cartao bloco"><h3>Primeiros cuidados</h3><ul>' + g.passos.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul></div>';
     h += '<div class="cartao presente bloco"><p class="tag">Presente gratuito liberado</p><h3>' + esc(C.presente.titulo) + '</h3><p>' + C.presente.texto + '</p><a class="btn vazio" id="gf" href="guia/" target="_blank" rel="noopener">Abrir o meu guia</a></div>';
@@ -141,6 +142,8 @@
     var m = 'Olá! Sou ' + nome + '. Fiz o teste "' + C.titulo + '" no site da IKIRO e meu resultado foi: ' + C.graus[sc.grau].nome + '.';
     if (sc.sinais.length) m += ' Marquei: ' + sc.sinais.map(function (s) { return s.t.toLowerCase(); }).join('; ') + '.';
     if (tent.length) m += ' Já passei por: ' + tent.join('; ') + '.';
+    var prefs = []; C.blocos.forEach(function (b) { b.qs.forEach(function (q) { if (q.pref && resp[q.id] != null) prefs.push(q.pref + ': ' + q.o[resp[q.id]][0].toLowerCase()); }); });
+    if (prefs.length) m += ' Minhas preferências: ' + prefs.join('; ') + '.';
     m += ' Quero marcar uma avaliação individual.';
     return 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(m);
   }

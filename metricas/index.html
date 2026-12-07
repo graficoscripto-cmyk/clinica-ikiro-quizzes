@@ -7,7 +7,7 @@
 <title>Métricas dos quizzes | Clínica IKIRO Esportiva</title>
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/quiz.css?v=2">
+<link rel="stylesheet" href="../assets/quiz.css?v=3">
 <style>
 .mx{width:min(760px,100%);margin-inline:auto;padding:0 var(--pad) 48px}
 .mx header{display:flex;align-items:center;gap:12px;padding:16px 0 6px}
@@ -59,9 +59,8 @@
   'use strict';
   var QUIZZES = [
     { id: 'lombar-subito', nome: 'Dor lombar repentina', curto: 'Lombar' },
-    { id: 'dor-noite', nome: 'Dor que tira o sono', curto: 'Sono' },
-    { id: 'ciatica', nome: 'Ciática', curto: 'Ciática' },
     { id: 'reducao-medidas', nome: 'Redução de medidas', curto: 'Medidas' },
+    { id: 'relaxamento', nome: 'Relaxamento', curto: 'Relax' },
     { id: 'site', nome: 'Mapa do corpo no site', curto: 'Site' }
   ];
   var REGIOES = { cabeca:'Cabeça e rosto', pescoco:'Pescoço', ombros:'Ombros (frente)', peito:'Peito', bracos:'Braços (frente)', abdomen:'Abdômen', quadril:'Quadril', coxas:'Coxas', joelhos:'Joelhos', pernas:'Pernas', pes:'Tornozelos e pés (frente)', cotovelo:'Cotovelos (frente)', mao:'Pulsos e mãos (frente)', 'cotovelo-b':'Cotovelos (costas)', 'mao-b':'Pulsos e mãos (costas)', 'quadril-b':'Quadril (costas)', 'joelhos-b':'Joelhos (costas)', cervical:'Cervical', 'ombros-b':'Ombros (costas)', costas:'Costas altas', 'bracos-b':'Braços (costas)', lombar:'Lombar', gluteos:'Glúteos', 'coxas-b':'Parte de trás das coxas', panturrilhas:'Panturrilhas', 'pes-b':'Tornozelos e pés (costas)' };

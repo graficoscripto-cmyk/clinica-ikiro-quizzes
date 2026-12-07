@@ -81,3 +81,5 @@ input.nome{width:100%;min-height:58px;padding:0 18px;border:1px solid rgba(240,2
 @media (min-width:700px){body{font-size:18px}.foto{max-height:340px;margin-inline:0;border-radius:0 0 28px 28px}.qz{width:min(600px,100%)}}
 
 h1:focus,h2:focus{outline:none}
+.combo-extra{margin:12px 0 0;font-size:15px}
+.tela h1.longo{font-size:clamp(25px,6.9vw,36px)}

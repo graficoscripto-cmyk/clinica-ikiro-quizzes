@@ -11,6 +11,7 @@ window.QUIZ = {
   experiencia: 'Você contou que já passou por um atendimento que não entregou o que parecia prometer. Isso é mais comum do que parece e não é culpa sua. Quando a sessão fica presa a aparelhos ou segue o mesmo roteiro para todo mundo, a massagem manual perde espaço, e é nela que o terapeuta sente o seu corpo e trabalha a região por inteiro: frente, laterais e costas. Por isso o primeiro passo na IKIRO é uma avaliação individual: conversa, exame físico e só depois a escolha da técnica, na intensidade que o seu corpo aceita. Sem promessa de resultado ou de prazo: cada corpo responde de um jeito.',
   avisoExtra: 'Inchaço repentino, só em um lado, ou junto com dor, falta de ar ou febre pede avaliação médica na hora.',
   presente: { titulo: 'Guia: 5 cuidados para o dia a dia com inchaço e medidas', texto: 'Hábitos simples para o dia a dia, o que perguntar antes de fechar um protocolo e os sinais que pedem avaliação médica.' },
+  combo: { titulo: 'Combinação sugerida para medidas', itens: ['Lipo HD manual', 'Drenagem linfática', 'Massagem modeladora', 'Ultrassom'], extra: 'A equipe define o que entra na sua sessão depois da avaliação.' },
   graus: {
     leve: {
       nome: 'Incômodo leve',

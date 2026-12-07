@@ -10,6 +10,7 @@ window.QUIZ = {
   analise: ['Lendo como a dor apareceu', 'Cruzando com o que você já tentou', 'Separando os primeiros cuidados'],
   experiencia: 'Você contou que já passou por um cuidado que não olhou o seu caso de perto. Isso é mais comum do que parece e não é culpa sua. Quando o tratamento segue o mesmo roteiro para todo mundo, o que muda de pessoa para pessoa fica de fora, e a dor volta. Por isso o primeiro passo na IKIRO é uma avaliação individual: conversa, exame físico e só depois a escolha da técnica, na intensidade que o seu corpo aceita.',
   presente: { titulo: 'Guia: os 3 primeiros dias com a lombar travada', texto: 'Um passo a passo curto do que fazer e do que evitar, e os sinais que pedem atendimento médico na hora.' },
+  combo: { titulo: 'Técnicas que podem entrar no seu cuidado', itens: ['Liberação miofascial', 'Ventosaterapia', 'Acupuntura', 'Quiropraxia japonesa (Seitai)'], extra: 'A equipe define o que entra na sua sessão depois da avaliação.' },
   graus: {
     leve: {
       nome: 'Sobrecarga leve',
