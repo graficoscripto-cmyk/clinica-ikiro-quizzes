@@ -61,7 +61,7 @@
   }
 
   function intro(el) {
-    el.innerHTML = '<figure class="foto"><img src="../assets/hero.webp" alt="Fachada da Clínica IKIRO Esportiva" width="900" height="600" fetchpriority="high"></figure>' +
+    el.innerHTML = '<figure class="foto"><img src="../assets/hero.webp?v=2" alt="Fachada da Clínica IKIRO Esportiva" width="900" height="600" fetchpriority="high"></figure>' +
       '<p class="selo">' + C.selo + '</p><h1>' + C.h1 + '</h1><p class="sub">' + C.sub + '</p>' +
       '<button type="button" class="btn" id="ini">' + C.botao + '</button><p class="tempo">' + C.tempo + '</p>';
     $('#ini', el).onclick = function () { if (!iniciou) { iniciou = true; tempoIni = Date.now(); tr('quiz_start'); } ir(1); };
